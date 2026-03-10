@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pankaj Rai Mittal — Computer Faculty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --deep: #0d1f3c;
+      --blue: #1a4b8c;
+      --accent: #2d7dd2;
+      --gold: #f0a500;
+      --light: #e8f0fc;
+      --white: #ffffff;
+      --muted: #8fa3c0;
+      --text: #cdd9ed;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5%;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled { padding: 0.9rem 5%; }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex; gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--white);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(29,75,140,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(45,125,210,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0a1628 0%, #0d1f3c 100%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 70% at 70% 50%, black 20%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(240,165,0,0.12);
+      border: 1px solid rgba(240,165,0,0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.7s ease 0.3s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .hero-name em {
+      font-style: normal;
+      background: linear-gradient(135deg, #2d7dd2, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      opacity: 0; transform: translateY(25px);
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #1a6bc0);
+      color: var(--white);
+      box-shadow: 0 8px 32px rgba(45,125,210,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(45,125,210,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(45,125,210,0.08);
+    }
+
+    .hero-stats {
+      position: absolute; right: 5%; bottom: 12%;
+      display: flex; flex-direction: column; gap: 1.5rem;
+      opacity: 0; animation: fadeIn 1s ease 1.2s forwards;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem 1.75rem;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-4px); }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-number span { color: var(--gold); }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 7rem 5%;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 32px; height: 1.5px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      position: absolute; top: 0; left: 5%; right: 5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--deep); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-avatar {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .about-avatar::after {
+      content: 'PRM';
+      position: absolute;
+      font-size: 8rem;
+      color: rgba(45,125,210,0.15);
+      letter-spacing: -0.05em;
+    }
+
+    .avatar-icon {
+      font-size: 6rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1rem; right: -1rem;
+      background: linear-gradient(135deg, var(--accent), #1a6bc0);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 16px 48px rgba(45,125,210,0.4);
+    }
+
+    .about-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .about-badge .lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.2rem;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p strong { color: var(--light); font-weight: 600; }
+
+    .skills-chips {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .chip {
+      background: rgba(45,125,210,0.1);
+      border: 1px solid rgba(45,125,210,0.25);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+      transition: all 0.25s;
+    }
+
+    .chip:hover {
+      background: rgba(45,125,210,0.2);
+      border-color: var(--accent);
+    }
+
+    /* ─── EXPERIENCE / TIMELINE ─── */
+    #experience { background: var(--navy); }
+
+    .timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      top: 0; bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(180deg, var(--accent), var(--border), transparent);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      margin-bottom: 3.5rem;
+      align-items: start;
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .tl-item.visible { opacity: 1; transform: translateY(0); }
+
+    .tl-item:nth-child(odd) .tl-content { grid-column: 1; text-align: right; }
+    .tl-item:nth-child(odd) .tl-dot { grid-column: 2; }
+    .tl-item:nth-child(odd) .tl-empty { grid-column: 3; }
+
+    .tl-item:nth-child(even) .tl-empty { grid-column: 1; }
+    .tl-item:nth-child(even) .tl-dot { grid-column: 2; }
+    .tl-item:nth-child(even) .tl-content { grid-column: 3; text-align: left; }
+
+    .tl-dot {
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 1.25rem;
+    }
+
+    .tl-dot-inner {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--navy);
+      box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(45,125,210,0.5);
+      position: relative; z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .tl-dot-inner.current {
+      background: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold), 0 0 20px rgba(240,165,0,0.5);
+    }
+
+    .tl-content {
+      padding: 0 2rem;
+    }
+
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tl-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tl-card:hover { border-color: rgba(45,125,210,0.3); transform: translateY(-3px); }
+    .tl-card:hover::before { opacity: 1; }
+
+    .tl-card.current-card::before {
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 1;
+    }
+
+    .tl-year {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-year.gold { color: var(--gold); }
+
+    .tl-org {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .tl-role {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .tl-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .current-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(240,165,0,0.12);
+      border: 1px solid rgba(240,165,0,0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.75rem;
+    }
+
+    .current-badge::before {
+      content: ''; width: 5px; height: 5px;
+      background: var(--gold); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    /* ─── TEACHING ─── */
+    #teaching { background: var(--deep); }
+
+    .teaching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+      margin-top: 1rem;
+    }
+
+    .teach-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      opacity: 0; transform: translateY(25px);
+    }
+
+    .teach-card.visible { opacity: 1; transform: translateY(0); }
+
+    .teach-card:hover {
+      border-color: rgba(45,125,210,0.35);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(10,22,40,0.5);
+    }
+
+    .teach-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .teach-icon.blue { background: rgba(45,125,210,0.15); }
+    .teach-icon.gold { background: rgba(240,165,0,0.15); }
+    .teach-icon.green { background: rgba(34,197,94,0.12); }
+    .teach-icon.purple { background: rgba(139,92,246,0.12); }
+
+    .teach-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .teach-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .year-highlight {
+      display: inline-block;
+      margin-top: 4rem;
+      background: linear-gradient(135deg, rgba(45,125,210,0.15), rgba(240,165,0,0.08));
+      border: 1px solid rgba(45,125,210,0.25);
+      border-radius: 16px;
+      padding: 2rem 3rem;
+      text-align: center;
+    }
+
+    .year-highlight .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .year-highlight .big-num span { color: var(--gold); }
+
+    .year-highlight .sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--navy); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-items {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(45,125,210,0.35);
+      transform: translateX(5px);
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(45,125,210,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-info .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-info .value {
+      font-size: 0.95rem;
+      color: var(--light);
+      font-weight: 500;
+    }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(143,163,192,0.5); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 2.5rem 5%;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      background: var(--deep);
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    footer .brand span { color: var(--gold); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { max-width: 360px; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-stats { display: none; }
+
+      .timeline::before { left: 28px; }
+      .tl-item { grid-template-columns: 56px 1fr; }
+      .tl-item:nth-child(odd) .tl-content,
+      .tl-item:nth-child(even) .tl-content { grid-column: 2; text-align: left; }
+      .tl-item:nth-child(odd) .tl-dot,
+      .tl-item:nth-child(even) .tl-dot { grid-column: 1; }
+      .tl-item:nth-child(odd) .tl-empty,
+      .tl-item:nth-child(even) .tl-empty { display: none; }
+      .tl-content { padding: 0 0 0 1rem; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 60px; left: 0; right: 0;
+        background: rgba(10,22,40,0.97);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+      section { padding: 5rem 5%; }
+      .teaching-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-brand">Pankaj<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">Home</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#teaching" onclick="closeMenu()">Teaching</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Computer Faculty · Educator</div>
+      <h1 class="hero-name">
+        Pankaj Rai<br><em>Mittal</em>
+      </h1>
+      <p class="hero-desc">
+        Passionate computer science educator with <strong>20+ years</strong> of teaching experience, dedicated to empowering students in Punjab through quality technology education.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Career Journey</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">20<span>+</span></div>
+        <div class="stat-label">Years Teaching</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Organisations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Students Shaped</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-avatar">
+          <span class="avatar-icon">👨‍🏫</span>
+        </div>
+        <div class="about-badge">
+          <div class="num">2005</div>
+          <div class="lbl">Teaching Since</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-header">
+          <div class="section-tag">About Me</div>
+          <h2 class="section-title">A Life Devoted<br>to Education</h2>
+        </div>
+        <p>
+          Originally from <strong>Jaitu, District Faridkot, Punjab</strong>, Pankaj Rai Mittal began his career in the telecommunications industry, gaining valuable technical experience at leading companies like <strong>Reliance Communication</strong> and <strong>BSNL</strong>.
+        </p>
+        <p>
+          Driven by a deep passion for sharing knowledge, he transitioned into education in <strong>July 2005</strong> — and never looked back. Today he serves as Computer Faculty at <strong>Govt High School Dal Singh</strong>, following his tenure at GSSS Rorikapura.
+        </p>
+        <p>
+          His real-world industry experience uniquely equips him to bridge the gap between theoretical concepts and practical application, making him a truly effective and inspiring educator.
+        </p>
+        <div class="skills-chips">
+          <span class="chip">Computer Science</span>
+          <span class="chip">Networking</span>
+          <span class="chip">ICT Education</span>
+          <span class="chip">Curriculum Design</span>
+          <span class="chip">Student Mentorship</span>
+          <span class="chip">Digital Literacy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-divider"></div>
+    <div class="section-header reveal">
+      <div class="section-tag">Career Journey</div>
+      <h2 class="section-title">From Industry<br>to Inspiring Classrooms</h2>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Item 1 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-card">
+            <div class="tl-year">Early Career</div>
+            <div class="tl-org">Reliance Communication</div>
+            <div class="tl-role">Technical Professional · Bathinda, Punjab</div>
+            <div class="tl-desc">Began professional career in the fast-growing telecom sector at one of India's largest communications companies, gaining hands-on expertise in network infrastructure and customer technology solutions.</div>
+          </div>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-content">
+          <div class="tl-card">
+            <div class="tl-year">Industry Experience</div>
+            <div class="tl-org">BSNL</div>
+            <div class="tl-role">Technical Professional · Punjab</div>
+            <div class="tl-desc">Continued building deep expertise in telecommunications at India's national telecom operator. This industry background laid a strong technical foundation that would later enrich his teaching career.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-card">
+            <div class="tl-year">July 2005 — Teaching Begins</div>
+            <div class="tl-org">GSSS Rorikapura</div>
+            <div class="tl-role">Computer Faculty · Punjab</div>
+            <div class="tl-desc">Embarked on a fulfilling teaching career, bringing industry knowledge into the classroom. Dedicated years to educating students in computer science fundamentals, practical programming, and digital skills at this government senior secondary school.</div>
+          </div>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- Item 4 — Current -->
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"><div class="tl-dot-inner current"></div></div>
+        <div class="tl-content">
+          <div class="tl-card current-card">
+            <div class="tl-year gold">Present</div>
+            <div class="tl-org">Govt High School Dal Singh</div>
+            <div class="tl-role">Computer Faculty · Punjab</div>
+            <div class="tl-desc">Currently serving as Computer Faculty, continuing the mission of delivering quality technology education to young students. Focused on building digital literacy, critical thinking through computing, and preparing students for a technology-driven future.</div>
+            <div class="current-badge">Currently Here</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <div class="section-divider"></div>
+    <div class="section-header reveal">
+      <div class="section-tag">Teaching Philosophy</div>
+      <h2 class="section-title">Shaping Minds<br>Through Technology</h2>
+    </div>
+
+    <div class="teaching-grid">
+      <div class="teach-card">
+        <div class="teach-icon blue">💻</div>
+        <div class="teach-title">Practical Computing</div>
+        <div class="teach-desc">Emphasizing hands-on learning over theory alone. Students work directly with computers, building real-world problem-solving skills and technical confidence from early in their education.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-icon gold">🌐</div>
+        <div class="teach-title">Industry Insight</div>
+        <div class="teach-desc">Unique advantage of having worked in the telecom industry — bringing authentic industry context, relevant examples, and practical insights into every lesson for a richer learning experience.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-icon green">📚</div>
+        <div class="teach-title">Curriculum Excellence</div>
+        <div class="teach-desc">Over two decades of refining teaching methods and curricula to align with evolving technology landscapes, ensuring students receive education that is both foundational and forward-looking.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-icon purple">🎯</div>
+        <div class="teach-title">Student Mentorship</div>
+        <div class="teach-desc">Committed to guiding each student individually — recognizing varied learning styles and providing the support, encouragement, and challenges needed for every learner to reach their potential.</div>
+      </div>
+    </div>
+
+    <div class="year-highlight reveal">
+      <div class="big-num"><span>20</span>+ Years</div>
+      <div class="sub">of dedicated computer science education, since July 2005 · Jaitu, Faridkot, Punjab</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-divider"></div>
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <div class="section-header">
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title">Let's Connect</h2>
+        </div>
+        <p>Whether you're a student, parent, fellow educator, or someone interested in collaboration — feel free to reach out. Always happy to connect with those who share a passion for education and technology.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div class="contact-item-info">
+              <div class="label">Email</div>
+              <div class="value">your.email@example.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div class="contact-item-info">
+              <div class="label">Phone</div>
+              <div class="value">+91 XXXXX XXXXX</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-info">
+              <div class="label">Location</div>
+              <div class="value">Jaitu, District Faridkot, Punjab, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🏫</div>
+            <div class="contact-item-info">
+              <div class="label">Current School</div>
+              <div class="value">Govt High School Dal Singh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <h2 class="section-title" style="font-size:1.6rem;">Send a Message</h2>
+        </div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="What's this about?" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="handleSubmit(this)">Send Message ✉️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="brand">Pankaj Rai <span>Mittal</span></div>
+    <p>Computer Faculty · Govt High School Dal Singh · Punjab, India</p>
+    <p>© 2025 · Made with ❤️ for education</p>
+  </footer>
+
+  <script>
+    // ─── NAVBAR SCROLL ───
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── HAMBURGER MENU ───
+    const navLinks = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+
+    function toggleMenu() {
+      navLinks.classList.toggle('open');
+      const spans = hamburger.querySelectorAll('span');
+      if (navLinks.classList.contains('open')) {
+        spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      } else {
+        spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+      }
+    }
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      const spans = hamburger.querySelectorAll('span');
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    }
+
+    // ─── INTERSECTION OBSERVER (SCROLL REVEAL) ───
+    const revealEls = document.querySelectorAll('.reveal, .tl-item, .teach-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = el.classList.contains('teach-card')
+            ? Array.from(el.parentNode.children).indexOf(el) * 120
+            : 0;
+          setTimeout(() => el.classList.add('visible'), delay);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ─── ACTIVE NAV HIGHLIGHT ───
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+      });
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+      });
+    });
+
+    // ─── CONTACT FORM ───
+    function handleSubmit(btn) {
+      btn.textContent = '✅ Message Sent!';
+      btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+      btn.style.boxShadow = '0 8px 32px rgba(34,197,94,0.35)';
+      btn.disabled = true;
+
+      // Reset after 3 seconds
+      setTimeout(() => {
+        btn.textContent = 'Send Message ✉️';
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+        btn.disabled = false;
+        document.querySelectorAll('.form-group input, .form-group textarea').forEach(f => f.value = '');
+      }, 3000);
+    }
+
+    // ─── SMOOTH COUNTER ANIMATION ───
+    function animateCounters() {
+      document.querySelectorAll('.stat-number').forEach(el => {
+        const text = el.textContent;
+        const num = parseInt(text);
+        if (!isNaN(num)) {
+          let start = 0;
+          const duration = 1500;
+          const step = (timestamp) => {
+            if (!start) start = timestamp;
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * num) + (text.includes('+') ? '<span>+</span>' : '');
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      });
+    }
+
+    // Trigger counters when stats come into view
+    const statsEl = document.querySelector('.hero-stats');
+    if (statsEl) {
+      const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          animateCounters();
+          statsObserver.disconnect();
+        }
+      }, { threshold: 0.5 });
+      statsObserver.observe(statsEl);
+    }
+  </script>
+</body>
+</html>
